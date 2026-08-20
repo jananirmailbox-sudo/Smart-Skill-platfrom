@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Certificate — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  @media print {
+    .topbar, .no-print { display: none !important; }
+    body { background: #fff; }
+    .page { padding: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="certificate.html" class="active">Certificate</a>
+        <a href="admin.html" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container" style="max-width: 760px;">
+
+      <div id="lockedView" class="hidden">
+        <div class="eyebrow">Certificate</div>
+        <h1>Not quite ready yet</h1>
+        <p class="subtitle">Clear all three rounds — Aptitude, Typing, and Coding — to unlock your certificate.</p>
+        <div class="module-grid" id="lockedStatusGrid"></div>
+        <a href="dashboard.html"><button class="btn btn-primary" style="margin-top:20px;">Back to Dashboard</button></a>
+      </div>
+
+      <div id="unlockedView" class="hidden">
+        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <div class="eyebrow">Certificate</div>
+            <h1 style="margin:0;">You're placement ready 🎓</h1>
+          </div>
+          <button class="btn btn-gold" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+
+        <div class="certificate">
+          <div class="seal-lockup">SS</div>
+          <div class="eyebrow">Certificate of Skill Readiness</div>
+          <h1>Smart Skills Platform</h1>
+          <p style="color:var(--ink-soft);">This certifies that</p>
+          <div class="name" id="certName">—</div>
+          <p style="color:var(--ink-soft); max-width: 46ch; margin: 14px auto 0;">
+            has successfully cleared the Aptitude, Typing Speed, and Coding rounds of the
+            placement preparation program.
+          </p>
+          <p style="margin-top:26px; font-size:0.85rem; color:var(--ink-soft);" id="certDate"></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/certificate.js"></script>
+</body>
+</html>

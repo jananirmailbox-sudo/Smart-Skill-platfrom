@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="certificate.html">Certificate</a>
+        <a href="admin.html" class="active" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="eyebrow">Admin Panel</div>
+      <h1>Manage the program</h1>
+      <p class="subtitle">Add new questions, and review registered users and their results.</p>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="addQuestions">Add Questions</div>
+        <div class="tab" data-tab="viewUsers">Users</div>
+        <div class="tab" data-tab="viewResults">Results</div>
+      </div>
+
+      <!-- Add Questions -->
+      <div id="addQuestions" class="tab-panel">
+        <div class="tabs" style="border-bottom:none; margin-bottom:16px;">
+          <div class="tab active" data-subtab="aptitudeForm">Aptitude MCQ</div>
+          <div class="tab" data-subtab="typingForm">Typing Paragraph</div>
+          <div class="tab" data-subtab="codingForm">Coding Problem</div>
+        </div>
+
+        <div id="aptitudeForm" class="sub-panel card">
+          <h3 style="font-size:1rem;">New Aptitude Question</h3>
+          <div class="form-error" id="aptitudeError"></div>
+          <div class="field"><label>Question</label><input type="text" id="aptQuestion" /></div>
+          <div class="field"><label>Option A</label><input type="text" id="aptOpt0" /></div>
+          <div class="field"><label>Option B</label><input type="text" id="aptOpt1" /></div>
+          <div class="field"><label>Option C</label><input type="text" id="aptOpt2" /></div>
+          <div class="field"><label>Option D</label><input type="text" id="aptOpt3" /></div>
+          <div class="field">
+            <label>Correct Option</label>
+            <select id="aptAnswer">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" id="addAptitudeBtn">Add Question</button>
+        </div>
+
+        <div id="typingForm" class="sub-panel card hidden">
+          <h3 style="font-size:1rem;">New Typing Paragraph</h3>
+          <div class="form-error" id="typingError"></div>
+          <div class="field"><label>Paragraph text</label><textarea id="typingText" rows="4"></textarea></div>
+          <button class="btn btn-gold" id="addTypingBtn">Add Paragraph</button>
+        </div>
+
+        <div id="codingForm" class="sub-panel card hidden">
+          <h3 style="font-size:1rem;">New Coding Problem</h3>
+          <div class="form-error" id="codingError"></div>
+          <div class="field"><label>Title</label><input type="text" id="codeTitle" /></div>
+          <div class="field"><label>Description</label><textarea id="codeDescription" rows="2"></textarea></div>
+          <div class="field"><label>Function name</label><input type="text" id="codeFnName" placeholder="e.g. solve" /></div>
+          <div class="field"><label>Starter code</label><textarea id="codeStarter" rows="3" style="font-family:var(--font-mono);"></textarea></div>
+          <div class="field">
+            <label>Test cases (JSON array)</label>
+            <textarea id="codeTestCases" rows="4" style="font-family:var(--font-mono);" placeholder='[{"input": [5], "expected": 25}]'></textarea>
+            <p class="helper-text">Each item: {"input": [args...], "expected": value}</p>
+          </div>
+          <button class="btn btn-gold" id="addCodingBtn">Add Problem</button>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div id="viewUsers" class="tab-panel hidden">
+        <div class="card">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="viewResults" class="tab-panel hidden">
+        <div class="card">
+          <table>
+            <thead><tr><th>User</th><th>Module</th><th>Score</th><th>Result</th><th>Submitted</th></tr></thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

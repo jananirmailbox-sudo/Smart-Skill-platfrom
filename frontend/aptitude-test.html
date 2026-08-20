@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aptitude Test — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="certificate.html">Certificate</a>
+        <a href="admin.html" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- Intro screen -->
+      <div id="introView">
+        <div class="eyebrow">Round 1 of 3</div>
+        <h1>Aptitude Test</h1>
+        <p class="subtitle">10 multiple-choice questions covering quantitative, logical, and verbal reasoning. You'll have 10 minutes once you start — the timer won't pause.</p>
+        <button class="btn btn-gold" id="startBtn">Begin Test</button>
+      </div>
+
+      <!-- Test screen -->
+      <div id="testView" class="hidden">
+        <div class="test-header">
+          <div>
+            <div class="eyebrow">Aptitude Test</div>
+            <h2 style="margin:0;font-size:1.3rem;">Question <span id="qIndex">1</span> of <span id="qTotal">10</span></h2>
+          </div>
+          <div class="timer" id="timer">10:00</div>
+        </div>
+
+        <div class="question-nav" id="questionNav"></div>
+
+        <div class="card">
+          <h3 id="questionText" style="font-size:1.15rem;"></h3>
+          <div id="optionsList"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <button class="btn btn-outline" id="prevBtn">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn">Next →</button>
+          <button class="btn btn-gold hidden" id="submitBtn">Submit Test</button>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="resultView" class="hidden">
+        <div class="eyebrow">Result</div>
+        <h1 id="resultHeading">Test Complete</h1>
+        <div class="card" style="max-width:420px;">
+          <div class="stat-row">
+            <div class="stat">
+              <div class="value" id="resultScore">0/0</div>
+              <div class="label">Correct</div>
+            </div>
+            <div class="stat">
+              <div class="value" id="resultPercent">0%</div>
+              <div class="label">Score</div>
+            </div>
+          </div>
+          <p style="margin-top:18px;" id="resultMessage"></p>
+          <a href="dashboard.html"><button class="btn btn-primary" style="margin-top:10px;">Back to Dashboard</button></a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/aptitude.js"></script>
+</body>
+</html>

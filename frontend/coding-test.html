@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coding Test — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="certificate.html">Certificate</a>
+        <a href="admin.html" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <div id="introView">
+        <div class="eyebrow">Round 3 of 3</div>
+        <h1>Coding Test</h1>
+        <p class="subtitle">Pick a problem, write your solution in the editor, and run it against the test cases. You need to pass at least 60% of test cases to clear this round.</p>
+        <button class="btn btn-gold" id="startBtn">Choose a Problem</button>
+      </div>
+
+      <div id="pickerView" class="hidden">
+        <div class="eyebrow">Round 3 of 3</div>
+        <h1>Choose a Problem</h1>
+        <div class="module-grid" id="questionPicker"></div>
+      </div>
+
+      <div id="testView" class="hidden">
+        <div class="test-header">
+          <div>
+            <div class="eyebrow">Coding Test</div>
+            <h2 style="margin:0;font-size:1.3rem;" id="qTitle"></h2>
+          </div>
+          <button class="btn btn-outline" id="backBtn">← Choose different problem</button>
+        </div>
+
+        <div class="code-layout">
+          <div class="card">
+            <h3 style="font-size:1rem;">Problem</h3>
+            <p id="qDescription" style="color:var(--ink-soft);"></p>
+            <textarea class="code-editor" id="codeEditor" spellcheck="false"></textarea>
+            <button class="btn btn-gold" id="runBtn" style="margin-top:14px;">Run Tests &amp; Submit</button>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1rem;">Test Results</h3>
+            <div id="testResults" class="empty-state">Run your code to see results here.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultView" class="hidden">
+        <div class="eyebrow">Result</div>
+        <h1 id="resultHeading">Test Complete</h1>
+        <div class="card" style="max-width:420px;">
+          <div class="stat-row">
+            <div class="stat"><div class="value" id="resultScore">0/0</div><div class="label">Test Cases Passed</div></div>
+            <div class="stat"><div class="value" id="resultPercent">0%</div><div class="label">Score</div></div>
+          </div>
+          <p style="margin-top:18px;" id="resultMessage"></p>
+          <div style="display:flex; gap:10px; margin-top:10px;">
+            <a href="dashboard.html"><button class="btn btn-primary">Back to Dashboard</button></a>
+            <button class="btn btn-outline" id="tryAnotherBtn">Try Another Problem</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/coding.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "apt-1",
+    "question": "If a train travels 360 km in 4 hours, what is its speed?",
+    "options": ["80 km/h", "90 km/h", "100 km/h", "75 km/h"],
+    "answer": 1
+  },
+  {
+    "id": "apt-2",
+    "question": "What is the next number in the series: 2, 6, 12, 20, 30, ?",
+    "options": ["36", "40", "42", "44"],
+    "answer": 2
+  },
+  {
+    "id": "apt-3",
+    "question": "A shopkeeper marks up an item by 25% and gives a 20% discount. What is his net profit/loss %?",
+    "options": ["5% profit", "No profit no loss", "5% loss", "10% profit"],
+    "answer": 1
+  },
+  {
+    "id": "apt-4",
+    "question": "Find the odd one out: Dog, Cat, Lion, Sparrow",
+    "options": ["Dog", "Cat", "Lion", "Sparrow"],
+    "answer": 3
+  },
+  {
+    "id": "apt-5",
+    "question": "If CODING is written as DPEJOH, how is FLOWER written?",
+    "options": ["GMPXFS", "GMPXFS", "GLPXFS", "GMPXFT"],
+    "answer": 0
+  },
+  {
+    "id": "apt-6",
+    "question": "What is the average of first 10 natural numbers?",
+    "options": ["5", "5.5", "6", "4.5"],
+    "answer": 1
+  },
+  {
+    "id": "apt-7",
+    "question": "A can do a piece of work in 10 days, B in 15 days. Working together, how many days will it take?",
+    "options": ["6 days", "5 days", "8 days", "12 days"],
+    "answer": 0
+  },
+  {
+    "id": "apt-8",
+    "question": "Which of these is a prime number?",
+    "options": ["91", "97", "99", "93"],
+    "answer": 1
+  },
+  {
+    "id": "apt-9",
+    "question": "Pointing to a photograph, a man said, 'She is the daughter of my grandfather's only son.' How is the girl related to the man?",
+    "options": ["Sister", "Daughter", "Niece", "Cousin"],
+    "answer": 0
+  },
+  {
+    "id": "apt-10",
+    "question": "Simplify: 15% of 200 + 20% of 150",
+    "options": ["55", "60", "65", "70"],
+    "answer": 1
+  }
+]

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="certificate.html">Certificate</a>
+        <a href="admin.html" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="eyebrow">Your Readiness Passport</div>
+      <h1>Track your placement prep</h1>
+      <p class="subtitle">Clear all three rounds to unlock your certificate of readiness.</p>
+
+      <div class="passport" id="passportStrip"></div>
+
+      <div class="module-grid">
+        <div class="module-card">
+          <div class="icon">🧮</div>
+          <h3>Aptitude Test</h3>
+          <p>10 MCQs covering quantitative, logical and verbal reasoning. 10 minute timer.</p>
+          <span class="badge pending" id="badgeAptitude">Not attempted</span>
+          <a href="aptitude-test.html"><button class="btn btn-primary btn-block">Start Test</button></a>
+        </div>
+
+        <div class="module-card">
+          <div class="icon">⌨️</div>
+          <h3>Typing Speed Test</h3>
+          <p>Type a timed passage. We measure your words-per-minute and accuracy.</p>
+          <span class="badge pending" id="badgeTyping">Not attempted</span>
+          <a href="typing-test.html"><button class="btn btn-primary btn-block">Start Test</button></a>
+        </div>
+
+        <div class="module-card">
+          <div class="icon">💻</div>
+          <h3>Coding Test</h3>
+          <p>Solve a programming problem in the in-browser editor and run it against test cases.</p>
+          <span class="badge pending" id="badgeCoding">Not attempted</span>
+          <a href="coding-test.html"><button class="btn btn-primary btn-block">Start Test</button></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

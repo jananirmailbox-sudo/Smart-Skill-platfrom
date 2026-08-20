@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Typing Test — Smart Skills Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand"><span class="seal">SS</span> Smart Skills</div>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="certificate.html">Certificate</a>
+        <a href="admin.html" id="navAdminLink">Admin</a>
+        <span class="nav-user">Hi, <span id="navUserName"></span></span>
+        <button class="btn-logout" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <div id="introView">
+        <div class="eyebrow">Round 2 of 3</div>
+        <h1>Typing Speed Test</h1>
+        <p class="subtitle">Type the passage below as quickly and accurately as you can. The timer starts as soon as you type the first character.</p>
+        <button class="btn btn-gold" id="startBtn">Begin Test</button>
+      </div>
+
+      <div id="testView" class="hidden">
+        <div class="test-header">
+          <div>
+            <div class="eyebrow">Typing Test</div>
+            <h2 style="margin:0;font-size:1.3rem;">Type the passage below</h2>
+          </div>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+
+        <div class="typing-passage" id="passageDisplay"></div>
+        <textarea class="typing-input" id="typingInput" placeholder="Start typing here…" autocomplete="off" spellcheck="false"></textarea>
+
+        <div class="stat-row">
+          <div class="stat"><div class="value" id="liveWpm">0</div><div class="label">WPM</div></div>
+          <div class="stat"><div class="value" id="liveAccuracy">100%</div><div class="label">Accuracy</div></div>
+        </div>
+
+        <button class="btn btn-gold" id="submitBtn" style="margin-top:20px;">Submit</button>
+      </div>
+
+      <div id="resultView" class="hidden">
+        <div class="eyebrow">Result</div>
+        <h1 id="resultHeading">Test Complete</h1>
+        <div class="card" style="max-width:420px;">
+          <div class="stat-row">
+            <div class="stat"><div class="value" id="resultWpm">0</div><div class="label">WPM</div></div>
+            <div class="stat"><div class="value" id="resultAccuracy">0%</div><div class="label">Accuracy</div></div>
+          </div>
+          <p style="margin-top:18px;" id="resultMessage"></p>
+          <a href="dashboard.html"><button class="btn btn-primary" style="margin-top:10px;">Back to Dashboard</button></a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/typing.js"></script>
+</body>
+</html>
